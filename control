@@ -1,6 +1,7 @@
 Package: com.voiceforge.tweak
 Name: VoiceForge
-Version: 0.9.4
+Icon: file:///Library/PreferenceLoader/Preferences/VoiceForge/icon-large.png
+Version: 0.9.5
 Architecture: iphoneos-arm64e
 Description: Live voice changer for phone calls, with pitch and formant presets (Female, Deep Narrator, Dark Lord, Chipmunk, Custom).
 Maintainer: VoiceForge

@@ -8,6 +8,8 @@
 		<string>PSLinkCell</string>
 		<key>label</key>
 		<string>VoiceForge</string>
+		<key>icon</key>
+		<string>icon.png</string>
 	</dict>
 	<key>title</key>
 	<string>VoiceForge</string>
