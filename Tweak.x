@@ -42,7 +42,7 @@ enum { VF_FN_ANY = 0, VF_FN_RENDER = 1, VF_FN_PROCESS = 2, VF_FN_PROCESS_MULTI =
 
 #define VFLog(fmt, ...) os_log_error(OS_LOG_DEFAULT, "VoiceForge: " fmt, ##__VA_ARGS__)
 
-#define VF_VERSION "0.9.3"
+#define VF_VERSION "0.9.4"
 
 // Diagnostics: the audio server reports events as two 64-bit words through a ring of notify
 // names ("com.voiceforge.diag.N" + ".a"/".b"); SpringBoard writes them to a text file.
@@ -368,10 +368,25 @@ static void vf_apply_selection(int preset, int pitchX100);
 
 - (void)update {
     BOOL active = NO;
+    NSMutableSet<NSUUID *> *live = [NSMutableSet set];
     for (CXCall *call in self.observer.calls) {
-        if (call.hasEnded) { [self.decided removeObjectForKey:call.UUID]; continue; }
+        if (call.hasEnded) continue;
         active = YES;
+        [live addObject:call.UUID];
         [self applyDefaultVoiceFor:call];
+    }
+    // Calls that have ended: if the voice was switched on automatically for an unknown
+    // number, switch it off again so it does not carry into the next call. Calls with saved
+    // contacts (or undetermined ones) are left exactly as the user had them.
+    BOOL turnOff = NO;
+    for (NSUUID *uuid in [self.decided.allKeys copy]) {
+        if ([live containsObject:uuid]) continue;
+        if (self.decided[uuid].intValue == 1) turnOff = YES;
+        [self.decided removeObjectForKey:uuid];
+    }
+    if (turnOff && !active) {
+        vf_apply_selection(VF_PRESET_NORMAL, 0);
+        vf_diag_write(@"CALL ended: unknown-number voice switched off");
     }
     sInCall = active;
     vf_publish();

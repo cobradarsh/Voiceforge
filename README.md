@@ -46,8 +46,8 @@ With Theos installed locally: `make package FINALPACKAGE=1` (roothide by default
 ### Unknown numbers
 
 With **Auto voice for unknown numbers** on (default), a call with a number that is not in your
-Contacts starts with the **Default voice for unknown numbers** (Settings, default Female), and a
-call with a saved contact starts with the voice off. Either can be changed during the call from the
+Contacts starts with the **Default voice for unknown numbers** (Settings, default Female), and the voice
+is switched off again when that call ends; a call with a saved contact starts with the voice off. Either can be changed during the call from the
 button. The caller is identified through the system's call centre; if it cannot be identified at
 the moment the call starts, the current voice is left unchanged.
 
